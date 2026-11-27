@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajat Agrawal | Senior Data Engineer / Analytics Engineer</title>
+<meta name="description" content="Rajat Agrawal, Senior Data Engineer / Analytics Engineer in Seattle. 13+ years building petabyte-scale pipelines, lakehouses and trusted analytics at Amazon, AWS, Model N and Deloitte.">
+<link rel="canonical" href="https://ragraw26.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ragraw26.github.io/">
+<meta property="og:title" content="Rajat Agrawal | Senior Data Engineer / Analytics Engineer">
+<meta property="og:description" content="13+ years building petabyte-scale pipelines, lakehouses and trusted analytics at Amazon and AWS. Spark, dbt, Airflow, Apache Iceberg.">
+<meta property="og:image" content="https://ragraw26.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rajat Agrawal, Senior Data Engineer / Analytics Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rajat Agrawal | Senior Data Engineer / Analytics Engineer">
+<meta name="twitter:description" content="13+ years building petabyte-scale pipelines, lakehouses and trusted analytics at Amazon and AWS.">
+<meta name="twitter:image" content="https://ragraw26.github.io/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Plex";src:url("fonts/plex-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Plex";src:url("fonts/plex-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Plex";src:url("fonts/plex-600.woff2") format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Plex";src:url("fonts/plex-700.woff2") format("woff2");font-weight:700;font-display:swap}
+  :root{
+    --navy:#0F2A4A;
+    --blue:#1F5FAD;
+    --blue-dark:#174A88;
+    --text:#1D2633;
+    --muted:#5A6577;
+    --line:#E1E6ED;
+    --tint:#F5F7FA;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;font-family:"Plex",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--white);font-size:16.5px;line-height:1.6}
+  a{color:var(--blue)}
+  a:hover{color:var(--blue-dark)}
+  :focus-visible{outline:3px solid #8DB4E8;outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.4) blur(6px)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{font-weight:600;color:var(--navy);text-decoration:none;font-size:17px}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+  .nav ul a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+  .nav ul a:hover{color:var(--navy)}
+  .nav ul a.btn-primary,.nav ul a.btn-primary:hover{color:var(--white)}
+  @media (max-width:820px){.nav ul li.hide-sm{display:none}}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--blue);transition:background .15s,color .15s}
+  .btn-primary{background:var(--blue);color:var(--white)}
+  .btn-primary:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:var(--white)}
+  .btn-outline{color:var(--blue);background:var(--white)}
+  .btn-outline:hover{background:#EEF4FC;color:var(--blue-dark)}
+  .btn-sm{padding:7px 14px;font-size:14px}
+  .btn svg{width:17px;height:17px;flex:none}
+
+  /* hero */
+  .hero{text-align:center;padding:84px 0 56px;background:linear-gradient(var(--tint),var(--white))}
+  .avatar{width:96px;height:96px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font-size:34px;font-weight:600;margin:0 auto 22px;letter-spacing:.02em}
+  .hero h1{margin:0;font-size:clamp(36px,5vw,52px);line-height:1.1;color:var(--navy);font-weight:700;letter-spacing:-.01em}
+  .hero .role{margin:10px 0 0;font-size:21px;color:var(--blue);font-weight:500}
+  .hero .summary{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:17.5px}
+  .hero .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero .loc{margin-top:18px;font-size:14px;color:var(--muted)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:var(--white);box-shadow:0 1px 2px rgba(15,42,74,.05)}
+  .stat{padding:24px 22px;text-align:center}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat strong{display:block;font-size:30px;line-height:1.1;color:var(--navy);font-weight:700}
+  .stat span{display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.4}
+  @media (max-width:820px){.stat strong{font-size:24px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+  /* sections */
+  section{padding:76px 0 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:12px}
+  h2{margin:0;font-size:28px;color:var(--navy);font-weight:700}
+  .sec-head a{font-size:15px;font-weight:500;text-decoration:none}
+  .sec-head a:hover{text-decoration:underline}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
+  .about p{margin:0 0 14px;max-width:62ch}
+  .facts{list-style:none;margin:0;padding:22px 24px;background:var(--tint);border-radius:10px;font-size:15px}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .facts li:last-child{border-bottom:0}
+  .facts span{color:var(--muted)}
+  .facts b{font-weight:600;text-align:right}
+  @media (max-width:820px){.about{grid-template-columns:1fr;gap:28px}}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .job:first-of-type{padding-top:0}
+  .job:last-child{border-bottom:0}
+  .job .dates{color:var(--muted);font-size:15px;font-weight:500}
+  .job .dates small{display:block;font-weight:400;font-size:14px}
+  .job h3{margin:0;font-size:19px;color:var(--navy);font-weight:600}
+  .job .co{margin:2px 0 10px;color:var(--blue);font-weight:500}
+  .job ul{margin:0;padding-left:18px}
+  .job li{margin:0 0 6px;max-width:72ch}
+  .job li::marker{color:var(--blue)}
+  .award{display:inline-block;margin:0 0 10px;font-size:13px;font-weight:600;color:#7A5300;background:#FFF4D6;border:1px solid #F2DDA0;padding:3px 10px;border-radius:999px}
+  @media (max-width:720px){.job{grid-template-columns:1fr;gap:6px}}
+
+
+  /* case studies */
+  .sec-intro{margin:-12px 0 28px;color:var(--muted);max-width:62ch}
+  .case{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
+  .case:last-of-type{border-bottom:0}
+  .case-co{margin:0;font-weight:600;color:var(--navy)}
+  .case-yr{margin:2px 0 14px;color:var(--muted);font-size:14.5px}
+  .case-meta .pills li{background:var(--tint)}
+  .case h3{margin:0 0 6px;font-size:22px;color:var(--navy);font-weight:600;line-height:1.3}
+  .case-sum{margin:0 0 20px;color:var(--muted);max-width:68ch}
+  .flow{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:0 0 22px;padding:0;counter-reset:none}
+  .flow li{position:relative;background:#EEF4FC;border:1px solid #C9DAF1;color:var(--navy);font-size:14px;font-weight:500;padding:9px 14px;border-radius:6px;margin:0 30px 10px 0;line-height:1.35;max-width:190px}
+  .flow li:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:18px;height:2px;background:var(--blue)}
+  .flow li:not(:last-child)::before{content:"";position:absolute;right:-25px;top:50%;margin-top:-4px;border:5px solid transparent;border-left:6px solid var(--blue);border-right:0}
+  .flow li:last-child{background:var(--navy);border-color:var(--navy);color:var(--white)}
+  .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+  .res{border-left:3px solid var(--blue);padding:4px 0 4px 14px}
+  .res strong{display:block;font-size:19px;color:var(--navy);line-height:1.25}
+  .res span{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .case details summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;padding:4px 0}
+  .case details summary:hover{color:var(--blue-dark)}
+  .case details[open] summary{margin-bottom:6px}
+  .case h4{margin:16px 0 6px;font-size:15px;color:var(--navy)}
+  .case details p{margin:0;max-width:72ch}
+  .case details ul{margin:0;padding-left:18px}
+  .case details li{margin-bottom:6px;max-width:72ch}
+  .case details li::marker{color:var(--blue)}
+  @media (max-width:720px){
+    .case{grid-template-columns:1fr;gap:10px}
+    .flow{flex-direction:column}
+    .flow li{max-width:none;margin:0 0 22px 0}
+    .flow li:last-child{margin-bottom:0}
+    .flow li:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-18px;width:2px;height:14px}
+    .flow li:not(:last-child)::before{right:auto;left:18px;top:auto;bottom:-22px;margin:0;border:5px solid transparent;border-top:6px solid var(--blue);border-bottom:0}
+  }
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:900px){.grid.three{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.grid,.grid.three{grid-template-columns:1fr}}
+  .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--white);transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:#B9CCE6;box-shadow:0 4px 14px rgba(15,42,74,.07)}
+  .card .tag{font-size:13px;font-weight:600;color:var(--blue);margin:0 0 6px;flex:none}
+  .card h3{margin:0 0 8px;font-size:19px;color:var(--navy);font-weight:600}
+  .card p{margin:0 0 16px;color:var(--muted);font-size:15.5px;flex:1}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+  .pills li{font-size:13px;background:var(--tint);border:1px solid var(--line);padding:2px 10px;border-radius:999px;color:var(--text)}
+  .card .links{display:flex;gap:10px;flex-wrap:wrap}
+  .card.featured{border-top:3px solid var(--blue)}
+  .sub-head{margin:40px 0 16px;font-size:18px;color:var(--navy);font-weight:600}
+  .repo-meta{font-size:13.5px;color:var(--muted);margin-top:auto;display:flex;gap:14px;align-items:center}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-right:5px}
+  .card.repo h3 a{color:var(--navy);text-decoration:none}
+  .card.repo h3 a:hover{color:var(--blue);text-decoration:underline}
+  .status{color:var(--muted)}
+  .stars{margin-left:10px;color:#7A5300;font-weight:600}
+  .more{margin:24px 0 0;color:var(--muted);font-size:15px;max-width:none}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.skills{grid-template-columns:1fr}}
+  .skill-group{background:var(--tint);border-radius:10px;padding:20px 22px}
+  .skill-group h3{margin:0 0 12px;font-size:15px;color:var(--navy);font-weight:600}
+  .skill-group .pills{margin:0}
+  .skill-group .pills li{background:var(--white)}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .edu div{border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+  .edu b{display:block;color:var(--navy);font-weight:600}
+  .edu span{color:var(--muted);font-size:15px}
+
+  /* contact */
+  .contact{margin-top:88px;background:var(--navy);color:var(--white);padding:64px 0;text-align:center}
+  .contact h2{color:var(--white);font-size:32px}
+  .contact p{color:#C3CFDE;max-width:560px;margin:12px auto 28px}
+  .contact .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .contact .btn-primary{background:var(--white);color:var(--navy);border-color:var(--white)}
+  .contact .btn-primary:hover{background:#E6EDF6;border-color:#E6EDF6;color:var(--navy)}
+  .contact .btn-outline{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
+  .contact .btn-outline:hover{background:rgba(255,255,255,.1);color:var(--white)}
+  .foot{padding:22px 0;text-align:center;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Rajat Agrawal</a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="hide-sm"><a href="#about">About</a></li>
+        <li class="hide-sm"><a href="#experience">Experience</a></li>
+        <li class="hide-sm"><a href="#case-studies">Case studies</a></li>
+        <li class="hide-sm"><a href="#projects">Projects</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li><a class="btn btn-primary btn-sm" href="Rajat_Agrawal_Resume.pdf" download>Resume</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="avatar" aria-hidden="true">RA</div>
+      <h1>Rajat Agrawal</h1>
+      <p class="role">Senior Data Engineer / Analytics Engineer</p>
+      <p class="summary">13+ years building petabyte-scale pipelines, lakehouses and trusted analytics at Amazon, AWS, Model N and Deloitte. I specialize in Spark, dbt, Airflow and Apache Iceberg.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="Rajat_Agrawal_Resume.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Download resume</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/ragraw26">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+          LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/ragraw26">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub</a>
+        <a class="btn btn-outline" href="mailto:agrawal.r.neu@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email</a>
+      </div>
+      <p class="loc">Seattle, WA. Open to senior IC data engineering and analytics engineering roles.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" aria-label="Career highlights">
+      <div class="stat"><strong>$1M+</strong><span>cloud costs recovered at AWS (Door Desk Award)</span></div>
+      <div class="stat"><strong>5 to 10 TB</strong><span>processed daily with zero data loss over 18 months</span></div>
+      <div class="stat"><strong>80%</strong><span>fewer ad hoc data requests with a Bedrock RAG tool</span></div>
+      <div class="stat"><strong>25,000+</strong><span>bad records stopped before they reached dashboards</span></div>
+    </div>
+
+    <section id="about">
+      <div class="sec-head"><h2>About</h2></div>
+      <div class="about">
+        <div>
+          <p>I'm a hands-on data engineer who owns systems end to end, from ingestion and modeling through orchestration, testing and the dashboards people actually use. At IMDb I own the IMDbPro subscription and payments data model on Apache Iceberg. Before that I built the EC2 pricing analytics platform at AWS, processing terabytes a day for leadership across a multi-billion-dollar service.</p>
+          <p>I care about data people can trust: dbt tests and observability, idempotent jobs with clean backfills, and warehouses tuned so reports finish in minutes instead of days. I also set modeling standards and mentor engineers on Spark and dbt.</p>
+        </div>
+        <ul class="facts">
+          <li><span>Experience</span><b>13+ years</b></li>
+          <li><span>Current</span><b>IMDb (Amazon)</b></li>
+          <li><span>Based in</span><b>Seattle, WA</b></li>
+          <li><span>Education</span><b>M.S., Northeastern; MBA</b></li>
+          <li><span>Focus</span><b>Lakehouse, dbt, Airflow, GenAI</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head"><h2>Experience</h2><a href="Rajat_Agrawal_Resume.pdf" download>Full resume (PDF)</a></div>
+
+      <article class="job">
+        <div class="dates">May 2025 – Present<small>Seattle, WA</small></div>
+        <div>
+          <h3>Analytics Engineer</h3>
+          <p class="co">IMDb, an Amazon company</p>
+          <ul>
+            <li>Built an MWAA pipeline that loads CloudWatch logs from an automated refund eligibility service into Redshift, making every automated refund decision auditable for finance and product.</li>
+            <li>Shipped a RAG tool on Amazon Bedrock that lets analysts query subscription and payment data in plain English, cutting ad hoc engineering requests by 80%.</li>
+            <li>Stopped 25,000+ misattributed signups from reaching dashboards with dbt tests, freshness checks and Elementary across 60+ models.</li>
+            <li>Cut a Redshift reporting query from 2,000+ minutes to under 3 hours, and another from 400+ minutes to under 4.</li>
+            <li>Set modeling standards, introduced CI/CD with GitHub Actions, and onboarded 3 engineers onto dbt and Iceberg.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="dates">Jul 2022 – May 2025<small>Seattle, WA</small></div>
+        <div>
+          <h3>Analytics Engineer</h3>
+          <p class="co">Amazon Web Services</p>
+          <span class="award">Amazon Door Desk Award</span>
+          <ul>
+            <li>Recovered $1M+ in cloud costs by finding unused On-Demand Capacity Reservations and reallocating them to active workloads.</li>
+            <li>Designed the canonical EC2 pricing data model on Apache Iceberg, adopted as the org's reference architecture.</li>
+            <li>Wrote idempotent PySpark jobs over 5 to 10 TB of pricing data a day, with zero data loss across 18 months.</li>
+            <li>Rebuilt Airflow DAGs on MWAA with dynamic task mapping and SLA alerting, cutting unplanned failures by 40%.</li>
+            <li>Wrote the data modeling handbook used by 3 teams and mentored 4 engineers.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="dates">Jan 2021 – Jul 2022<small>Morrisville, NC</small></div>
+        <div>
+          <h3>Principal Consultant, Data Engineering</h3>
+          <p class="co">Model N</p>
+          <ul>
+            <li>Built Spark, Kafka and dbt pipelines from HDFS into the Exalink warehouse, cutting execution time by 35%.</li>
+            <li>Designed a containerized, cloud-agnostic data platform on Docker and Kubernetes.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="dates">Mar 2018 – Dec 2020<small>Morrisville, NC</small></div>
+        <div>
+          <h3>Lead Data Engineer</h3>
+          <p class="co">Deloitte</p>
+          <ul>
+            <li>Rewrote Cassandra pipelines in Spark, taking job runtimes from days to hours and improving SLA adherence by 60%.</li>
+            <li>Hired and led an engineering team in India, setting coding standards and running design reviews.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="dates">Dec 2011 – Feb 2018</div>
+        <div>
+          <h3>Earlier roles</h3>
+          <p class="co">Aetna, State Street, Cognizant</p>
+          <ul>
+            <li>HIPAA-compliant claims pipelines at Aetna, a zero-loss migration of terabytes of asset data at State Street, and Federal Reserve regulatory data feeds at Cognizant.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="case-studies">
+      <div class="sec-head"><h2>Case studies</h2></div>
+      <p class="sec-intro">A closer look at the systems I've built at Amazon: the problem, how the data flows, and what changed.</p>
+      <article class="case" id="cs-lakehouse">
+        <div class="case-meta">
+          <p class="case-co">IMDb (Amazon)</p>
+          <p class="case-yr">May 2025 – Present</p>
+          <ul class="pills"><li>Apache Iceberg</li><li>dbt</li><li>Elementary</li><li>Redshift</li><li>S3</li><li>GitHub Actions</li></ul>
+        </div>
+        <div class="case-body">
+          <h3>IMDbPro subscription lakehouse with metrics people trust</h3>
+          <p class="case-sum">Turned subscription and payments data into one tested, well-modeled source of truth for IMDbPro reporting, experiments and launches.</p>
+          <ol class="flow" aria-label="Architecture flow"><li>Subscription and Amazon Payments data</li><li>Iceberg lakehouse on S3</li><li>dbt models with tests and Elementary</li><li>Semantic layer</li><li>Dashboards, WBR and A/B tests</li></ol>
+          <div class="results"><div class="res"><strong>25,000+</strong><span>misattributed signups stopped before they reached dashboards</span></div><div class="res"><strong>2,000+ min to under 3 hr</strong><span>for the slowest WBR query, and 400+ min to under 4 min for another</span></div><div class="res"><strong>4,600+ members</strong><span>covered by 5 pipelines for the IMDbPro India launch</span></div></div>
+          <details>
+            <summary>Read the full case study</summary>
+            <h4>The problem</h4>
+            <p>IMDbPro subscription, payments and marketing data lived in different places, with business concepts like funnel stages, upgrades and attribution defined differently from team to team. Bad records could reach dashboards unnoticed, and weekly business review extracts took hours or even days to run.</p>
+            <h4>What I built</h4>
+            <ul><li>Owned the IMDbPro subscription data model on Apache Iceberg end to end: grain selection, partition pruning, Z-ordering and incremental dbt models with date-spine macros.</li><li>Integrated Amazon Payments tables into the lakehouse and ran the A/B analysis on CVV validation, measuring verification and purchase success rates.</li><li>Built a dbt semantic layer that defines funnel stages, upgrades and attribution windows once, so every team queries them the same way.</li><li>Added dbt schema tests, source freshness checks and Elementary observability across 60+ models with column-level lineage.</li><li>Introduced GitHub Actions CI/CD with schema contract checks on every pull request, and onboarded 3 engineers onto dbt and Iceberg.</li><li>Tuned the WBR extract queries on the multi-terabyte Redshift warehouse.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="case" id="cs-ec2">
+        <div class="case-meta">
+          <p class="case-co">Amazon Web Services</p>
+          <p class="case-yr">Jul 2022 – May 2025</p>
+          <ul class="pills"><li>PySpark</li><li>SparkSQL</li><li>Apache Iceberg</li><li>Airflow / MWAA</li><li>AWS Glue</li><li>Python</li></ul>
+        </div>
+        <div class="case-body">
+          <h3>EC2 pricing analytics platform at petabyte scale</h3>
+          <p class="case-sum">Built the data platform behind leadership's view of EC2 pricing across a multi-billion-dollar service.</p>
+          <ol class="flow" aria-label="Architecture flow"><li>EC2 pricing sources</li><li>PySpark and SparkSQL jobs</li><li>Iceberg lakehouse</li><li>Airflow on MWAA</li><li>Leadership dashboards and self-serve data</li></ol>
+          <div class="results"><div class="res"><strong>Zero data loss</strong><span>across 18 months in production</span></div><div class="res"><strong>40% fewer</strong><span>unplanned pipeline failures</span></div><div class="res"><strong>Reference architecture</strong><span>adopted by the org for future builds</span></div></div>
+          <details>
+            <summary>Read the full case study</summary>
+            <h4>The problem</h4>
+            <p>EC2 pricing data (Public, Private, Savings Plans, Reserved Instances and ODCR) arrived at terabyte scale every day. Leadership needed fresh, reliable numbers, and pipeline failures and manual data pulls kept getting in the way.</p>
+            <h4>What I built</h4>
+            <ul><li>Designed the canonical EC2 pricing data model on Apache Iceberg, with a partitioning and Z-ordering strategy that meets a sub-4-hour freshness target.</li><li>Wrote idempotent PySpark jobs with configurable backfill windows over 5 to 10 TB of pricing data a day.</li><li>Rebuilt the Airflow DAGs on MWAA with dynamic task mapping, cross-DAG dependencies and SLA miss alerts.</li><li>Built AWS Glue ETL with dimensional models for private pricing, replacing manual data pulls with self-serve views of approval rates and discounts.</li><li>Built a Python benchmarking tool that compares EC2 rates with Azure and GCP, with automated anomaly detection and data quality checks.</li><li>Wrote the data modeling handbook used by 3 teams and mentored 4 engineers on Spark and dbt.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="case" id="cs-refunds">
+        <div class="case-meta">
+          <p class="case-co">IMDb (Amazon)</p>
+          <p class="case-yr">May 2025 – Present</p>
+          <ul class="pills"><li>Amazon MWAA</li><li>CloudWatch</li><li>Python</li><li>Redshift</li></ul>
+        </div>
+        <div class="case-body">
+          <h3>Making automated refund decisions auditable</h3>
+          <p class="case-sum">Gave finance and product their first view into decisions made by an automated refund service.</p>
+          <ol class="flow" aria-label="Architecture flow"><li>Refund eligibility service</li><li>CloudWatch logs</li><li>Airflow on MWAA parses each event</li><li>Redshift</li><li>Finance and product reporting</li></ol>
+          <div class="results"><div class="res"><strong>Every refund</strong><span>decision is now auditable</span></div><div class="res"><strong>First-time</strong><span>visibility into refund volume and escalation rates</span></div></div>
+          <details>
+            <summary>Read the full case study</summary>
+            <h4>The problem</h4>
+            <p>A stateless service was deciding automatically whether IMDbPro refunds were eligible. Its decisions were only in application logs, so finance and product couldn't see how many refunds it approved, why, or how often it escalated a case.</p>
+            <h4>What I built</h4>
+            <ul><li>Built an MWAA pipeline that ingests the service's CloudWatch logs.</li><li>Extracted the rule context behind every decision (subscription age, page visit count and outcome) into structured records.</li><li>Loaded the results into Redshift so the data can be queried and reported on like any other table.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="case" id="cs-rag">
+        <div class="case-meta">
+          <p class="case-co">IMDb (Amazon)</p>
+          <p class="case-yr">May 2025 – Present</p>
+          <ul class="pills"><li>Amazon Bedrock</li><li>RAG</li><li>Python</li></ul>
+        </div>
+        <div class="case-body">
+          <h3>Plain-English data questions with Amazon Bedrock</h3>
+          <p class="case-sum">Let analysts get answers from subscription and payment data without writing SQL or waiting on engineers.</p>
+          <ol class="flow" aria-label="Architecture flow"><li>Analyst asks a question</li><li>RAG retrieval</li><li>Amazon Bedrock</li><li>Subscription and payment data</li><li>Answer</li></ol>
+          <div class="results"><div class="res"><strong>80% fewer</strong><span>ad hoc engineering requests within 3 months</span></div><div class="res"><strong>15 hours a week</strong><span>of engineering time recovered</span></div></div>
+          <details>
+            <summary>Read the full case study</summary>
+            <h4>The problem</h4>
+            <p>Analysts depended on engineers for routine questions about subscription and payment data, and those ad hoc requests were eating a big share of the engineering team's week.</p>
+            <h4>What I built</h4>
+            <ul><li>Built a retrieval-augmented generation (RAG) tool on Amazon Bedrock that answers natural-language questions about subscription and payment data.</li><li>Rolled it out to analysts as a self-serve alternative to filing requests with engineering.</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="case" id="cs-odcr">
+        <div class="case-meta">
+          <p class="case-co">Amazon Web Services</p>
+          <p class="case-yr">Jul 2022 – May 2025</p>
+          <ul class="pills"><li>Spark</li><li>SQL</li><li>Python</li></ul>
+        </div>
+        <div class="case-body">
+          <h3>Recovering $1M+ in unused EC2 capacity</h3>
+          <p class="case-sum">Spotted reserved capacity nobody was using and got it back to work. Recognized with the Amazon Door Desk Award.</p>
+          <ol class="flow" aria-label="Architecture flow"><li>Capacity reservation data</li><li>Utilization analysis</li><li>Idle reservations flagged</li><li>Reallocated to active workloads</li></ol>
+          <div class="results"><div class="res"><strong>$1M+</strong><span>in cloud costs recovered</span></div><div class="res"><strong>Door Desk Award</strong><span>for frugality and impact at Amazon</span></div></div>
+          <details>
+            <summary>Read the full case study</summary>
+            <h4>The problem</h4>
+            <p>Internal EC2 teams held On-Demand Capacity Reservations (ODCR) that were sitting idle, so Amazon was paying for capacity that wasn't being used.</p>
+            <h4>What I built</h4>
+            <ul><li>Identified unused ODCR allocations across internal EC2 teams.</li><li>Drove a reclamation plan that matched idle capacity to active workloads.</li></ul>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head"><h2>Projects</h2><a href="https://github.com/ragraw26?tab=repositories">All 19 repositories on GitHub</a></div>
+      <div class="grid">
+        <article class="card featured" data-repo="disaster-sentinel">
+          <p class="tag">Featured, 2026<span class="stars" hidden></span></p>
+          <h3>Disaster Sentinel</h3>
+          <p>Real-time pipeline that ingests NWS weather alerts, USGS stream gauges and OpenFEMA declarations into one schema, scores county flood risk with ML, and sends alerts in English, Spanish and Mandarin.</p>
+          <ul class="pills"><li>Apache Airflow</li><li>Python</li><li>PostgreSQL</li><li>Machine learning</li><li>Docker</li></ul>
+          <div class="links">
+            <a class="btn btn-primary btn-sm" href="https://ragraw26.github.io/disaster-sentinel/">Live demo</a>
+            <a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/disaster-sentinel">Source code</a>
+          </div>
+        </article>
+        <article class="card featured">
+          <p class="tag">Featured, 2026<span class="stars" hidden></span></p>
+          <h3>Accessibility Audit</h3>
+          <p>AI accessibility platform for U.S. entertainment media, backed by a published SSRN preprint. Includes prototype tools and a 16-model dbt star schema for tracking accessibility coverage.</p>
+          <ul class="pills"><li>dbt</li><li>Dimensional modeling</li><li>Whisper</li><li>Python</li></ul>
+          <div class="links">
+            <a class="btn btn-primary btn-sm" href="https://ragraw26.github.io/accessibility-audit/">Live demo</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-head">Data and machine learning projects</h3>
+      <div class="grid three">
+        <article class="card repo" data-repo="Edgar-COMPANY-FILINGS-Web-Scrapping-Data-Analysis">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>SEC EDGAR Filings Analysis</h3>
+          <p>Web scraping and data analysis on company filings from the SEC's EDGAR system.</p>
+          <ul class="pills"><li>Python</li><li>Web scraping</li><li>Data analysis</li></ul>
+          <div class="links"><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/Edgar-COMPANY-FILINGS-Web-Scrapping-Data-Analysis">Source code</a></div>
+        </article>
+        <article class="card repo" data-repo="FreddieMac_Single_Loan_Analysis_MachineLearning">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>Freddie Mac Loan Performance</h3>
+          <p>Data analysis plus regression and classification models on Freddie Mac single-family loan data.</p>
+          <ul class="pills"><li>Python</li><li>Machine learning</li><li>Jupyter</li></ul>
+          <div class="links"><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/FreddieMac_Single_Loan_Analysis_MachineLearning">Source code</a></div>
+        </article>
+        <article class="card repo" data-repo="Machine-Learning-Loan-Lending-Club">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>Lending Club Loan Approval</h3>
+          <p>Classification model that predicts whether a Lending Club loan application is approved, plus a model that predicts its interest rate.</p>
+          <ul class="pills"><li>Python</li><li>Machine learning</li><li>Jupyter</li></ul>
+          <div class="links"><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/Machine-Learning-Loan-Lending-Club">Source code</a></div>
+        </article>
+        <article class="card repo" data-repo="Hadoop-MapReduce-Youtube-Dataset">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>YouTube Analytics on Hadoop</h3>
+          <p>MapReduce design patterns applied to a large YouTube dataset, with the results published as an interactive Tableau site.</p>
+          <ul class="pills"><li>Java</li><li>Hadoop MapReduce</li><li>Tableau</li></ul>
+          <div class="links"><a class="btn btn-primary btn-sm" href="https://ragraw26.github.io/ADBMSFINALPROJECT/">Live site</a><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/Hadoop-MapReduce-Youtube-Dataset">Source code</a></div>
+        </article>
+        <article class="card repo" data-repo="Hadoop-Map-Reduce-Design-Pattern-Java">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>MapReduce Design Patterns</h3>
+          <p>MapReduce programs in Java that implement common MapReduce design patterns.</p>
+          <ul class="pills"><li>Java</li><li>Hadoop</li><li>MapReduce</li></ul>
+          <div class="links"><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/Hadoop-Map-Reduce-Design-Pattern-Java">Source code</a></div>
+        </article>
+        <article class="card repo" data-repo="FAERS-Outcome-Multi-Class-Classification">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>FDA Adverse Event Classification</h3>
+          <p>Interactive web system for detecting and analyzing adverse drug reactions, with a multi-class classifier for FDA FAERS case outcomes.</p>
+          <ul class="pills"><li>Machine learning</li><li>Python</li><li>Web app</li></ul>
+          <div class="links"><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/FAERS-Outcome-Multi-Class-Classification">Source code</a></div>
+        </article>
+        <article class="card repo" data-repo="SmartCare-IOT-Initiative">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>SmartCare IoT</h3>
+          <p>Java application that lets patients trigger emergency help with a single button press, routing alerts to care providers.</p>
+          <ul class="pills"><li>Java</li><li>IoT</li><li>App engineering</li></ul>
+          <div class="links"><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/SmartCare-IOT-Initiative">Source code</a></div>
+        </article>
+        <article class="card repo" data-repo="Image_Recognition_Retrival">
+          <p class="tag">2017<span class="stars" hidden></span></p>
+          <h3>Image Recognition and Retrieval</h3>
+          <p>Recognizes and retrieves similar images using efficient data structures and a machine learning algorithm.</p>
+          <ul class="pills"><li>Java</li><li>Algorithms</li><li>Image matching</li></ul>
+          <div class="links"><a class="btn btn-outline btn-sm" href="https://github.com/ragraw26/Image_Recognition_Retrival">Source code</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>Skills</h2></div>
+      <div class="skills">
+        <div class="skill-group"><h3>Data engineering</h3><ul class="pills"><li>Apache Spark</li><li>PySpark</li><li>dbt</li><li>Apache Iceberg</li><li>Delta Lake</li><li>Kafka</li><li>AWS Glue</li></ul></div>
+        <div class="skill-group"><h3>Orchestration</h3><ul class="pills"><li>Apache Airflow</li><li>Amazon MWAA</li><li>SLA monitoring</li><li>Backfills</li></ul></div>
+        <div class="skill-group"><h3>Warehousing and modeling</h3><ul class="pills"><li>Redshift</li><li>Snowflake</li><li>Dimensional modeling</li><li>SCDs</li><li>Data quality</li></ul></div>
+        <div class="skill-group"><h3>Cloud and DevOps</h3><ul class="pills"><li>AWS</li><li>Terraform</li><li>GitHub Actions</li><li>Docker</li><li>Kubernetes</li></ul></div>
+        <div class="skill-group"><h3>AI and GenAI</h3><ul class="pills"><li>Amazon Bedrock</li><li>RAG</li><li>Agentic workflows</li><li>SageMaker</li></ul></div>
+        <div class="skill-group"><h3>Languages and BI</h3><ul class="pills"><li>Python</li><li>SQL</li><li>Java</li><li>Tableau</li><li>QuickSight</li></ul></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head"><h2>Education</h2></div>
+      <div class="edu">
+        <div><b>M.S., Information Systems</b><span>Northeastern University, Boston<br>2015 – 2017</span></div>
+        <div><b>Executive MBA, Project Management</b><span>University of the Cumberlands<br>2020 – 2022</span></div>
+        <div><b>B.Tech, Computer Science</b><span>Dr. A.P.J. Abdul Kalam Technical University<br>2007 – 2011</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's work together</h2>
+      <p>I'm open to senior data engineering and analytics engineering roles. Email is the fastest way to reach me.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:agrawal.r.neu@gmail.com">agrawal.r.neu@gmail.com</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/ragraw26">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">© <span id="yr">2026</span> Rajat Agrawal</footer>
+
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const USER = "ragraw26";
+// Featured projects are written by hand. This only refreshes star counts from GitHub.
+fetch(`https://api.github.com/users/${USER}/repos?per_page=100`)
+  .then(r => r.ok ? r.json() : [])
+  .then(data => {
+    const stars = Object.fromEntries(data.map(r => [r.name, r.stargazers_count]));
+    document.querySelectorAll("[data-repo]").forEach(card => {
+      const n = stars[card.dataset.repo];
+      const s = card.querySelector(".stars");
+      if(n){ s.textContent = "★ " + n + (n > 1 ? " stars" : " star"); s.hidden = false; }
+    });
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
